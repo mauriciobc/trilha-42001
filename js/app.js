@@ -169,6 +169,12 @@
   /* ---------- Progresso ---------- */
   const isDone = (l) => !!S.done[l.id];
   const nextLesson = () => LESSONS.find((x) => !isDone(x.l)) || null;
+  // Uma lição em andamento, inclusive a que só falta mostrar o resultado.
+  const hasRun = () => !!(S.run && S.run.queue && S.run.i <= S.run.queue.length);
+  const leftText = () => {
+    const n = S.run.queue.length - S.run.i;
+    return `${esc(S.run.title)}: ${n > 1 ? `faltam ${n} passos.` : n === 1 ? "falta 1 passo." : "falta só ver o resultado."}`;
+  };
   const mistakeIds = () => Object.keys(S.mistakes).filter((id) => ITEMS[id]);
 
   /* =========================================================
@@ -184,13 +190,13 @@
     const CIRC = 2 * Math.PI * R;
     const streak = streakNow();
     const nMist = mistakeIds().length;
-    const resumable = S.run && S.run.queue && S.run.i < S.run.queue.length;
+    const resumable = hasRun();
     const openUnit = S.open || (nxt ? nxt.u.id : C.units[0].id);
 
     let headline, sub, mainLabel, mainAction;
     if (resumable) {
       headline = "Você parou no meio de uma lição";
-      sub = `${esc(S.run.title)}: faltam ${S.run.queue.length - S.run.i} passos.`;
+      sub = leftText();
       mainLabel = "Retomar de onde parei";
       mainAction = "resume";
     } else if (nxt) {
@@ -327,11 +333,11 @@
   }
   // Evita perder uma lição pela metade sem querer.
   function pickLesson(id) {
-    const open = S.run && S.run.queue && S.run.i < S.run.queue.length;
+    const open = hasRun();
     if (!open || (S.run.mode === "lesson" && S.run.lessonId === id)) return open ? resumeRun() : startLesson(id);
     sheet(
       `<h2>Você tem uma lição pela metade</h2>
-       <p class="note">${esc(S.run.title)}: faltam ${S.run.queue.length - S.run.i} passos. Se começar outra, essa recomeça do zero depois.</p>
+       <p class="note">${leftText()} Se começar outra, essa recomeça do zero depois.</p>
        <button class="btn btn-primary" data-s="resume">Terminar a que parei</button>
        <button class="btn btn-ghost" data-s="new">Começar esta</button>`,
       (a, close) => {
@@ -413,7 +419,11 @@
       stage.innerHTML = `${kicker("Conceito")}<article class="concept"><h2>${esc(it.title)}</h2>${md(it.body)}</article>`;
       go.disabled = false;
       go.textContent = "Entendi";
-      go.onclick = () => advance(true);
+      go.onclick = () => {
+        run.progress++;
+        run.i++;
+        advance();
+      };
       bindKeys({ enter: () => go.click() });
       focusHead(stage);
       return;
@@ -445,7 +455,7 @@
       go.disabled = false;
       go.className = `btn ${ok ? "btn-ok" : "btn-bad"}`;
       go.textContent = "Continuar";
-      go.onclick = () => advance(ok);
+      go.onclick = () => advance();
       bindKeys({ enter: () => go.click() });
       tone(ok ? SND.ok : SND.bad);
       buzz(ok ? 15 : [30, 40, 30]);
@@ -472,14 +482,14 @@
     }
     // A barra só anda em acerto ou ao fechar uma segunda tentativa.
     if (ok || step.retry) run.progress++;
+    // Conta o passo como feito já aqui: sair antes de "Continuar" não repete nem conta em dobro.
+    run.i++;
     S.run = run;
     save();
   }
 
-  function advance(isCardOrOk) {
-    const step = run.queue[run.i];
-    if (ITEMS[step.id].it.type === "card") run.progress++;
-    run.i++;
+  // A resposta já foi gravada em record(); aqui só segue para o próximo passo.
+  function advance() {
     S.run = run;
     save();
     renderStep();

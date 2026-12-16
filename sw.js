@@ -1,5 +1,5 @@
 // Cache simples para funcionar offline depois da primeira visita.
-const CACHE = "trilha42001-v7";
+const CACHE = "trilha42001-v8";
 const ASSETS = ["./", "index.html", "css/app.css", "js/content.js", "js/app.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
