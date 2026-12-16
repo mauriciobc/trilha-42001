@@ -40,9 +40,9 @@
                 "A ISO/IEC 42001 trata principalmente de…",
                 [
                   "Gestão: como a organização decide, controla e melhora o uso de IA",
-                  "Especificações técnicas de modelos de IA",
-                  "Um checklist para um sistema de IA específico",
-                  "Regras de programação de algoritmos",
+                  "Especificações técnicas para projetar e treinar modelos de IA",
+                  "Um checklist de testes para aprovar um sistema de IA específico",
+                  "Regras de programação para escrever algoritmos de IA mais seguros",
                 ],
                 "Ela é uma norma de gestão. Não fala de arquitetura de modelos nem é um checklist de um sistema só."
               ),
@@ -192,7 +192,7 @@
                 "A e B são normativos. C e D são informativos."
               ),
               tf(
-                "O Anexo C é informativo.",
+                "Todo o Anexo C é informativo.",
                 true,
                 "Sim. Ele ajuda a não esquecer nada, mas não cria requisito."
               ),
@@ -200,9 +200,9 @@
                 "Para quem já conhece a 27001, onde está o que é próprio da IA?",
                 [
                   "Em 6.1.2 a 6.1.4, em 8.2 a 8.4 e no Anexo A",
-                  "Em 4.1 a 4.4",
-                  "Em 7.1 a 7.5",
-                  "Em 10.1 e 10.2",
+                  "Em 4.1 a 4.4, em 7.1 a 7.5 e na cláusula 10",
+                  "Em 5.1 a 5.3, em 9.1 a 9.3 e na cláusula 10",
+                  "Em 7.1 a 7.5 e em 10.1 e 10.2",
                 ],
                 "A novidade está nos riscos e impactos de IA (6.1.2 a 6.1.4 e 8.2 a 8.4) e nos controles do Anexo A, sobretudo a avaliação de impacto."
               ),
@@ -236,7 +236,7 @@
               ),
               mc(
                 "Uma área que cria e também opera seu próprio pipeline de agentes tem qual papel?",
-                ["Desenvolvedora e usuária", "Só fornecedora", "Só usuária", "Auditora"],
+                ["Desenvolvedora e usuária", "Fornecedora e reguladora", "Auditora e usuária", "Parceira e fornecedora"],
                 "Ela constrói o sistema e o usa no dia a dia: desenvolvedora e usuária."
               ),
               tf(
@@ -248,9 +248,9 @@
                 "No pipeline que tria ideias, qual destes NÃO é parte interessada?",
                 [
                   "A biblioteca de gráficos do painel",
-                  "Quem envia ideias",
-                  "Os gestores que avaliam",
-                  "O jurídico",
+                  "As pessoas que enviam ideias",
+                  "Os gestores que avaliam as ideias",
+                  "O jurídico da organização",
                 ],
                 "Parte interessada é quem afeta ou é afetado por uma decisão: pessoas e organizações, não ferramentas."
               ),
@@ -267,10 +267,10 @@
               mc(
                 "O que 4.2 pede que a organização determine?",
                 [
-                  "As partes interessadas relevantes, os requisitos delas e quais serão tratados pelo sistema",
-                  "Só a lista de clientes",
-                  "Só os requisitos legais",
-                  "O orçamento de cada parte interessada",
+                  "Quem são as partes interessadas relevantes, o que elas exigem e o que disso o sistema vai cobrir",
+                  "A lista de clientes atuais e o contrato de cada um",
+                  "Os requisitos legais de IA e as multas previstas para cada um",
+                  "O orçamento e o prazo que cada parte interessada aprova para o sistema",
                 ],
                 "São três passos: quem importa, o que essas partes exigem e o que disso o sistema de gestão vai cobrir."
               ),
@@ -278,9 +278,9 @@
                 "Ao definir o escopo (4.3), a organização leva em conta…",
                 [
                   "As questões levantadas em 4.1 e os requisitos de 4.2",
-                  "Só a opinião da diretoria",
-                  "Só os sistemas já certificados",
-                  "O tamanho da equipe de TI",
+                  "A opinião da diretoria e as metas de vendas do ano",
+                  "Os sistemas que já têm certificação e seus fornecedores",
+                  "O tamanho da equipe de TI e as ferramentas que ela usa",
                 ],
                 "O escopo nasce do contexto e das partes interessadas, e fica registrado como informação documentada."
               ),
@@ -295,7 +295,7 @@
                 "**5.1** A direção integra o sistema ao negócio, garante recursos e cobra resultados.\n**5.2** Uma **política de IA** curta, com compromissos, comunicada a todos.\n**5.3** **Papéis** e autoridades atribuídos e conhecidos."
               ),
               tf(
-                "O sistema de gestão de IA é responsabilidade só da equipe técnica.",
+                "A alta direção pode deixar a liderança do sistema de gestão de IA com a equipe técnica.",
                 false,
                 "A alta direção responde por ele. A equipe técnica executa."
               ),
@@ -373,11 +373,11 @@
               ),
               mc(
                 "Na análise de um risco, o que se combina?",
-                ["Consequência e probabilidade", "Custo e prazo", "Acurácia e latência", "Escopo e orçamento"],
+                ["Consequência e probabilidade", "Custo do projeto e prazo de entrega", "Acurácia e latência do modelo", "Escopo e orçamento aprovado"],
                 "Quão grave seria e quão provável é."
               ),
               tf(
-                "A avaliação de riscos de IA precisa ser repetível.",
+                "Toda avaliação de riscos de IA deve dar resultados consistentes e comparáveis se for repetida.",
                 true,
                 "Se outra pessoa refizer, deve chegar a resultados comparáveis."
               ),
@@ -435,9 +435,9 @@
                 "O que a Declaração de Aplicabilidade registra?",
                 [
                   "Os controles necessários e por que cada controle do Anexo A entra ou fica de fora",
-                  "A lista de modelos em produção",
-                  "O orçamento do comitê de IA",
-                  "As atas das reuniões da direção",
+                  "A lista de modelos em produção e quem é dono de cada um",
+                  "O orçamento do comitê de IA e como ele será gasto no ano",
+                  "As atas das reuniões da direção sobre riscos de IA",
                 ],
                 "Ela justifica controle por controle. Em inglês: Statement of Applicability (SoA)."
               ),
@@ -475,9 +475,9 @@
                 "Qual destes está no formato que 6.2 pede?",
                 [
                   "Revisar por humanos 10% das ideias descartadas a cada mês, pelo dono do pipeline, medido no painel",
-                  "Usar IA de forma ética",
-                  "Ser referência em IA no setor",
-                  "Melhorar a qualidade da IA",
+                  "Usar IA de forma ética e responsável em todas as áreas da organização",
+                  "Ser referência em IA no setor até o fim da próxima gestão",
+                  "Melhorar continuamente a qualidade das respostas dos agentes de IA",
                 ],
                 "Tem ação, responsável, prazo e forma de medir. Os outros são intenções."
               ),
@@ -531,7 +531,7 @@
               ),
               mc(
                 "Quais competências o guia cita como necessárias?",
-                ["IA, dados, jurídico e ética", "Só programação", "Só estatística", "Só gestão de projetos"],
+                ["IA, dados, jurídico e ética", "Programação, infraestrutura e redes", "Estatística, finanças e marketing", "Gestão de projetos, vendas e design"],
                 "Governar IA pede mais do que saber programar."
               ),
               tf(
@@ -558,9 +558,9 @@
                 "A equipe vai trocar o modelo de linguagem do pipeline. O que a norma espera?",
                 [
                   "Nova avaliação de risco e de impacto antes de ir para produção",
-                  "Só atualizar a documentação depois",
-                  "Avisar o auditor na próxima visita",
-                  "Nada, se o fornecedor for o mesmo",
+                  "Atualizar a documentação depois que a troca já estiver no ar",
+                  "Avisar o auditor externo na próxima visita de manutenção",
+                  "Nada, desde que o fornecedor do novo modelo seja o mesmo",
                 ],
                 "Trocar o modelo é mudança significativa: dispara 8.2 e 8.4."
               ),
@@ -620,9 +620,9 @@
                 "Qual é um bom exemplo de 9.1?",
                 [
                   "Painel com taxa de revisão humana, incidentes e desvio de qualidade",
-                  "A política de IA publicada na intranet",
-                  "O contrato com o fornecedor do modelo",
-                  "O plano de capacitação do ano",
+                  "A política de IA publicada na intranet e assinada pela direção",
+                  "O contrato com o fornecedor do modelo e as regras de suporte",
+                  "O plano de capacitação do ano com a lista de cursos",
                 ],
                 "9.1 é sobre medir. Um painel com indicadores é a cara disso."
               ),
@@ -630,9 +630,9 @@
                 "O que entra na análise crítica pela direção?",
                 [
                   "Ações anteriores, mudanças, desempenho, auditorias e oportunidades",
-                  "Só o orçamento do ano",
-                  "Só os incidentes graves",
-                  "Só a opinião do patrocinador",
+                  "O orçamento do ano, a folha de pagamento e as metas de venda",
+                  "Os incidentes graves do ano e quanto cada um custou",
+                  "A opinião do patrocinador, o cronograma e a divulgação do projeto",
                 ],
                 "É uma revisão ampla do sistema, que termina em decisões de melhoria."
               ),
@@ -658,16 +658,16 @@
               ),
               mc(
                 "O que é uma não conformidade?",
-                ["Um requisito que não foi atendido", "Uma ideia de melhoria", "Um risco aceito", "Uma auditoria externa"],
+                ["Um requisito que não foi atendido", "Uma ideia de melhoria registrada pela equipe", "Um risco que a direção decidiu aceitar", "Uma auditoria externa sem aviso prévio"],
                 "Simples assim: algo que deveria acontecer e não aconteceu."
               ),
               mc(
                 "Um agente expôs um dado pessoal. O que 10.2 espera?",
                 [
                   "Ação corretiva com análise de causa e, por exemplo, um novo controle de filtragem",
-                  "Apagar os registros do incidente",
-                  "Desligar o agente sem registrar nada",
-                  "Esperar a próxima auditoria externa",
+                  "Apagar os registros do incidente para proteger os dados expostos",
+                  "Desligar o agente de vez e seguir em frente sem registrar nada",
+                  "Esperar a próxima auditoria externa para decidir o que fazer",
                 ],
                 "Reagir, achar a causa, corrigir, verificar e registrar."
               ),
@@ -740,7 +740,7 @@
               ),
               mc(
                 "A.5 considera o impacto em…",
-                ["Indivíduos, grupos e sociedade", "Só clientes pagantes", "Só a reputação da empresa", "Só os desenvolvedores"],
+                ["Indivíduos, grupos e sociedade", "Clientes pagantes e acionistas", "Reputação e valor de mercado", "Desenvolvedores e fornecedores"],
                 "Tem processo, documentação, impacto em indivíduos e grupos, e impacto na sociedade."
               ),
             ],
@@ -775,7 +775,7 @@
               ),
               mc(
                 "Como o A.6 se divide?",
-                ["A.6.1 com 2 controles e A.6.2 com 7", "A.6.1 com 5 e A.6.2 com 4", "Não se divide", "A.6.1 a A.6.9, um controle cada"],
+                ["A.6.1 com 2 controles e A.6.2 com 7", "A.6.1 com 5 controles e A.6.2 com 4", "Não se divide: são 9 controles soltos", "A.6.1 a A.6.9, um controle em cada"],
                 "A.6.1 é a orientação da gestão para o desenvolvimento; A.6.2 é o ciclo de vida."
               ),
               tf(
@@ -805,7 +805,7 @@
               ),
               mc(
                 "Avisar os colaboradores que a triagem usa IA e como contestar uma decisão é…",
-                ["A.8 Informação para partes interessadas", "A.3 Organização interna", "A.9 Uso", "A.2 Políticas"],
+                ["A.8 Informação para partes interessadas", "A.3 Organização interna", "A.9 Uso de sistemas de IA", "A.2 Políticas relacionadas à IA"],
                 "Quem é afetado precisa saber o que o sistema faz e como avisar de um problema."
               ),
               mc(
@@ -820,7 +820,7 @@
               ),
               mc(
                 "Registrar quem pode ser prejudicado pelo sistema, e como, é…",
-                ["A.5 Avaliação de impactos", "A.4 Recursos", "A.9 Uso", "A.7 Dados"],
+                ["A.5 Avaliação de impactos", "A.4 Recursos para sistemas de IA", "A.9 Uso de sistemas de IA", "A.7 Dados para sistemas de IA"],
                 "A.5 cobre o processo, a documentação e os impactos em pessoas, grupos e sociedade."
               ),
             ],
@@ -850,9 +850,9 @@
                 "Quando vale consultar o Anexo B?",
                 [
                   "Ao desenhar ou auditar um controle específico",
-                  "Ao definir o escopo",
-                  "Ao escolher o organismo certificador",
-                  "Ao escrever a política de IA",
+                  "Ao definir o escopo do sistema de gestão",
+                  "Ao escolher o organismo que vai certificar",
+                  "Ao calcular o orçamento do comitê de IA",
                 ],
                 "Ele detalha a implementação de cada controle."
               ),
@@ -862,7 +862,7 @@
                 "O Anexo D trata de setores e de integração com outras normas de gestão."
               ),
               tf(
-                "A 42001 só faz sentido para empresas de tecnologia.",
+                "A 42001 foi pensada para empresas de tecnologia.",
                 false,
                 "O Anexo D reforça: vale para qualquer setor."
               ),
@@ -952,9 +952,9 @@
                 "Proveniência de dados é…",
                 [
                   "O registro de onde os dados vieram e por onde passaram",
-                  "A qualidade estatística dos dados",
-                  "O dono legal dos dados",
-                  "O formato do arquivo",
+                  "A qualidade estatística dos dados usados no treino",
+                  "O dono legal dos dados e o contrato de uso",
+                  "O formato do arquivo e o tamanho da base",
                 ],
                 "É a história do dado, do início até o uso."
               ),
@@ -962,9 +962,9 @@
                 "Informação documentada é…",
                 [
                   "Os documentos e registros mantidos e controlados",
-                  "Qualquer e-mail da equipe",
-                  "Só o manual do usuário",
-                  "Só a política de IA",
+                  "Todo e-mail ou mensagem trocada pela equipe",
+                  "O manual do usuário de cada sistema de IA",
+                  "A política de IA publicada na intranet",
                 ],
                 "Inclui o que a norma exige e o que a organização julga necessário."
               ),
@@ -993,9 +993,9 @@
                 "Qual a diferença entre avaliação de riscos e avaliação de impacto?",
                 [
                   "Riscos olha para a organização; impacto olha para pessoas, grupos e sociedade",
-                  "São a mesma coisa com nomes diferentes",
-                  "Riscos é técnica; impacto é financeira",
-                  "Impacto só existe na certificação",
+                  "São a mesma análise, só com nomes diferentes em cada cláusula",
+                  "Riscos é a parte técnica; impacto é a parte financeira",
+                  "Impacto só é exigido quando a organização busca certificação",
                 ],
                 "As duas se conversam: o impacto alimenta a avaliação de riscos."
               ),
@@ -1003,9 +1003,9 @@
                 "Um sistema de IA, em palavras simples, gera…",
                 [
                   "Previsões, recomendações, conteúdo ou decisões a partir de objetivos definidos por pessoas",
-                  "Só textos",
-                  "Só imagens",
-                  "Qualquer saída, sem objetivo humano",
+                  "Textos e imagens, sempre a partir de dados públicos da internet",
+                  "Saídas de qualquer tipo, sem nenhum objetivo definido por pessoas",
+                  "Respostas fixas, programadas linha a linha por pessoas",
                 ],
                 "O objetivo vem das pessoas; as saídas variam."
               ),
@@ -1043,9 +1043,9 @@
                 "A ISO/IEC 38507 trata de…",
                 [
                   "Implicações do uso de IA para a governança da organização",
-                  "Segurança da informação",
-                  "Avaliação de impacto",
-                  "Terminologia de IA",
+                  "Requisitos de segurança da informação para a organização",
+                  "Como fazer a avaliação de impacto de um sistema de IA",
+                  "Termos e definições usados em IA",
                 ],
                 "Ajuda no papel do conselho e da alta direção (cláusula 5)."
               ),
@@ -1088,14 +1088,14 @@
                 "Pela definição da norma, a avaliação de impacto do sistema de IA é…",
                 [
                   "Um processo formal e documentado para identificar, avaliar e tratar impactos em pessoas, grupos e sociedades",
-                  "Uma conversa informal com os usuários",
-                  "Um teste de desempenho do modelo",
-                  "Uma estimativa de custo do projeto",
+                  "Uma conversa informal com os usuários depois do lançamento do sistema",
+                  "Um teste de desempenho e de vieses do modelo antes de ir para produção",
+                  "Uma estimativa de custo, prazo e retorno do projeto de IA",
                 ],
                 "Formal e documentado: não basta pensar no assunto, tem de ficar registrado."
               ),
               tf(
-                "Um controle sempre produz o efeito esperado sobre o risco.",
+                "Um controle implantado garante o efeito esperado sobre o risco.",
                 false,
                 "A norma lembra que um controle nem sempre tem o efeito pretendido. Por isso 8.3 pede verificar se ele funciona."
               ),
@@ -1103,9 +1103,9 @@
                 "Qualidade de dados, para a norma, é…",
                 [
                   "Dados que atendem aos requisitos da organização para um contexto específico",
-                  "Dados sem nenhum erro",
-                  "Dados mais recentes que um ano",
-                  "Dados de fontes públicas",
+                  "Dados sem nenhum erro de digitação ou valor faltando",
+                  "Dados coletados há menos de um ano, direto na fonte original",
+                  "Dados vindos apenas de fontes públicas e oficiais",
                 ],
                 "Qualidade depende do contexto: o mesmo dado pode servir para um uso e não para outro."
               ),
