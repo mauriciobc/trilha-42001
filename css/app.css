@@ -16,12 +16,12 @@
   --ok-bg: #dcf2ea;
   --bad: #b8433a;
   --bad-bg: #fbe5e1;
-  --warm: #d9772b;
+  --warm: #a85615;
   --focus: #f2b134;
 
   --u-indigo: #3a4fd0;
   --u-teal: #12808a;
-  --u-amber: #b7741a;
+  --u-amber: #9a5f12;
   --u-plum: #8a3f86;
   --u-slate: #4c5d7a;
   --u-rust: #b0502e;
@@ -85,7 +85,8 @@ body {
 .skip:focus { left: 8px; }
 
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 10px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 7px var(--focus); border-radius: 10px; }
+[tabindex="-1"]:focus { outline: none; box-shadow: none; }
 
 h1, h2, h3 { line-height: 1.25; margin: 0; }
 p { margin: 0; }

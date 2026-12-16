@@ -22,7 +22,6 @@
     })
   );
   const lessonById = (id) => LESSONS.find((x) => x.l.id === id);
-  const exerciseCount = (l) => l.items.filter((i) => i.type !== "card").length;
 
   /* ---------- Estado ---------- */
   const defaults = () => ({
@@ -102,6 +101,13 @@
   };
   const unitColor = (u) => `var(--u-${u.color})`;
 
+  // Leva o foco ao título da tela nova, para leitor de tela e teclado.
+  function focusHead(root) {
+    const hd = (root || $app).querySelector("h1, h2");
+    if (!hd) return;
+    hd.tabIndex = -1;
+    hd.focus({ preventScroll: true });
+  }
   function toast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
@@ -225,10 +231,10 @@
           .map((l) => {
             const d = isDone(l);
             const isNext = nxt && nxt.l.id === l.id;
-            const n = exerciseCount(l);
+            const n = l.items.length;
             return `<li><button class="lesson-row ${d ? "done" : ""} ${isNext ? "next" : ""}" data-lesson="${l.id}">
               <span class="node">${d ? I.check : isNext ? I.play : ""}</span>
-              <span><span class="lt">${esc(l.title)}</span><br><span class="lm">${n} exercícios · ~${Math.max(2, Math.round(n * 0.5))} min${d ? " · feita" : ""}</span></span>
+              <span><span class="lt">${esc(l.title)}</span><br><span class="lm">${n} passos · ~${Math.max(2, Math.round(n * 0.4))} min${d ? " · feita" : ""}</span></span>
               ${isNext ? `<span class="pill">Próxima</span>` : ""}
             </button></li>`;
           })
@@ -273,7 +279,7 @@
         <p class="foot">Conteúdo em paráfrase, feito para estudo. Para a redação exata de um requisito, consulte o texto oficial da ISO/IEC 42001.</p>
       </div>`;
 
-    $app.querySelectorAll("[data-lesson]").forEach((b) => (b.onclick = () => startLesson(b.dataset.lesson)));
+    $app.querySelectorAll("[data-lesson]").forEach((b) => (b.onclick = () => pickLesson(b.dataset.lesson)));
     $app.querySelectorAll("[data-unit]").forEach(
       (b) =>
         (b.onclick = () => {
@@ -317,6 +323,22 @@
     S.run = run;
     save();
     renderStep();
+  }
+  // Evita perder uma lição pela metade sem querer.
+  function pickLesson(id) {
+    const open = S.run && S.run.queue && S.run.i < S.run.queue.length;
+    if (!open || (S.run.mode === "lesson" && S.run.lessonId === id)) return open ? resumeRun() : startLesson(id);
+    sheet(
+      `<h2>Você tem uma lição pela metade</h2>
+       <p class="note">${esc(S.run.title)}: faltam ${S.run.queue.length - S.run.i} passos. Se começar outra, essa recomeça do zero depois.</p>
+       <button class="btn btn-primary" data-s="resume">Terminar a que parei</button>
+       <button class="btn btn-ghost" data-s="new">Começar esta</button>`,
+      (a, close) => {
+        close();
+        if (a === "resume") resumeRun();
+        else startLesson(id);
+      }
+    );
   }
   function startReview() {
     const ids = mistakeIds()
@@ -392,7 +414,7 @@
       go.textContent = "Entendi";
       go.onclick = () => advance(true);
       bindKeys({ enter: () => go.click() });
-      go.focus({ preventScroll: true });
+      focusHead(stage);
       return;
     }
 
@@ -402,6 +424,7 @@
       feedback(ctl.check());
     };
     bindKeys({ enter: () => go.click(), num: ctl.key });
+    focusHead(stage);
 
     let answered = false;
     function feedback(res) {
@@ -458,7 +481,6 @@
     S.run = run;
     save();
     renderStep();
-    $app.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
 
@@ -526,7 +548,7 @@
       (b) => (b.onclick = () => (b.dataset.a === "next" ? startLesson(nxt.l.id) : renderHome()))
     );
     bindKeys({ enter: () => $app.querySelector(".actions .btn").click() });
-    $app.querySelector(".actions .btn").focus({ preventScroll: true });
+    focusHead();
     if (goalJustMet) setTimeout(() => toast("Meta do dia feita. O resto é bônus."), 600);
   }
 
