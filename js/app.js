@@ -759,7 +759,7 @@
       misses = 0,
       paired = 0;
     stage.innerHTML = `${kicker("Associe os pares")}<h2 class="q">${esc(it.q)}</h2>
-      <div class="match">
+      <div class="match" style="grid-template-rows:repeat(${L.length},auto)">
         <div class="col">${L.map((x, k) => `<button class="tile left" aria-pressed="false" data-k="${k}">${esc(x.t)}</button>`).join("")}</div>
         <div class="col">${Rr.map((x, k) => `<button class="tile right" aria-pressed="false" data-k="${k}">${esc(x.t)}</button>`).join("")}</div>
       </div>`;
