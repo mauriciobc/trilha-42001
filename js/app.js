@@ -410,13 +410,15 @@
     $app.innerHTML = "";
     $app.appendChild(el);
 
-    const kicker = (label) =>
-      `<div class="kicker">${esc(label)}${step.retry ? ` <span class="retry">· de novo</span>` : ""}${
-        run.mode !== "lesson" ? ` <span style="color:var(--muted);text-transform:none;letter-spacing:0">· ${esc(l.title)}</span>` : ""
-      }</div>`;
+    const kicker = (label) => {
+      const tags = `${step.retry ? `<span class="tag retry">De novo</span>` : ""}${
+        run.mode !== "lesson" ? `<span class="tag">${esc(l.title)}</span>` : ""
+      }`;
+      return tags || label ? `<p class="hint">${tags}${label ? `<span>${esc(label)}</span>` : ""}</p>` : "";
+    };
 
     if (it.type === "card") {
-      stage.innerHTML = `${kicker("Conceito")}<article class="concept"><h2>${esc(it.title)}</h2>${md(it.body)}</article>`;
+      stage.innerHTML = `<article class="concept"><h2>${esc(it.title)}</h2>${md(it.body)}</article>${kicker("")}`;
       go.disabled = false;
       go.textContent = "Entendi";
       go.onclick = () => {
@@ -610,7 +612,7 @@
   EX.mc = (it, stage, kicker, changed) => {
     const opts = shuffle(it.options.map((t, i) => ({ t, ok: i === 0 })));
     let sel = -1;
-    stage.innerHTML = `${kicker("Escolha uma")}<h2 class="q">${esc(it.q)}</h2><div class="options" role="radiogroup">${opts
+    stage.innerHTML = `<h2 class="q">${esc(it.q)}</h2>${kicker("Toque na alternativa certa.")}<div class="options" role="radiogroup">${opts
       .map(
         (o, i) =>
           `<button class="opt" role="radio" aria-checked="false" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o.t)}</span></button>`
@@ -645,7 +647,7 @@
   // Verdadeiro ou falso
   EX.tf = (it, stage, kicker, changed) => {
     let sel = null;
-    stage.innerHTML = `${kicker("Verdadeiro ou falso?")}<h2 class="q">${esc(it.q)}</h2>
+    stage.innerHTML = `<h2 class="q">${esc(it.q)}</h2>${kicker("Verdadeiro ou falso?")}
       <div class="tf" role="radiogroup">
         <button class="opt" role="radio" aria-checked="false" data-v="1">${I.t}<span>Verdadeiro</span><span class="k" aria-hidden="true">1</span></button>
         <button class="opt" role="radio" aria-checked="false" data-v="0">${I.f}<span>Falso</span><span class="k" aria-hidden="true">2</span></button>
@@ -682,8 +684,8 @@
     const opts = shuffle(it.options.map((t, i) => ({ t, ok: i === 0 })));
     let sel = -1;
     const [a, b] = it.text.split("___");
-    stage.innerHTML = `${kicker("Complete a frase")}
-      <p class="sentence">${esc(a)}<span class="blank empty" aria-live="polite">______</span>${esc(b || "")}</p>
+    stage.innerHTML = `<h2 class="sentence">${esc(a)}<span class="blank empty" aria-live="polite">______</span>${esc(b || "")}</h2>
+      ${kicker("Escolha a palavra que completa a frase.")}
       <div class="chips">${opts.map((o, i) => `<button class="chip" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>`;
     const blank = stage.querySelector(".blank");
     const btns = [...stage.querySelectorAll(".chip")];
@@ -714,7 +716,7 @@
     // evita cair já na ordem certa
     if (pool.every((p, k) => p.i === k)) pool = pool.slice(1).concat(pool[0]);
     const placed = [];
-    stage.innerHTML = `${kicker("Ponha em ordem")}<h2 class="q">${esc(it.q)}</h2>
+    stage.innerHTML = `<h2 class="q">${esc(it.q)}</h2>${kicker("Toque nos itens na ordem certa.")}
       <ol class="slots" aria-label="Sua ordem"></ol>
       <div class="pool">${pool.map((p, k) => `<button class="pool-item" data-k="${k}">${esc(p.t)}</button>`).join("")}</div>`;
     const slots = stage.querySelector(".slots");
@@ -768,7 +770,7 @@
       selR = null,
       misses = 0,
       paired = 0;
-    stage.innerHTML = `${kicker("Associe os pares")}<h2 class="q">${esc(it.q)}</h2>
+    stage.innerHTML = `<h2 class="q">${esc(it.q)}</h2>${kicker("Toque em um item de cada lado para formar o par.")}
       <div class="match" style="grid-template-rows:repeat(${L.length},auto)">
         <div class="col">${L.map((x, k) => `<button class="tile left" aria-pressed="false" data-k="${k}">${esc(x.t)}</button>`).join("")}</div>
         <div class="col">${Rr.map((x, k) => `<button class="tile right" aria-pressed="false" data-k="${k}">${esc(x.t)}</button>`).join("")}</div>
@@ -843,7 +845,7 @@
   EX.sort = (it, stage, kicker, changed) => {
     const rows = shuffle(it.items.map(([t, g]) => ({ t, g })));
     const val = rows.map(() => null);
-    stage.innerHTML = `${kicker("Separe em grupos")}<h2 class="q">${esc(it.q)}</h2>
+    stage.innerHTML = `<h2 class="q">${esc(it.q)}</h2>${kicker("Escolha o grupo de cada item.")}
       <div class="sort">${rows
         .map(
           (r, k) => `<div class="sort-row" data-k="${k}"><span class="t">${esc(r.t)}</span>
@@ -889,8 +891,22 @@
      FOLHAS: ajustes e confirmações
      ========================================================= */
   function sheet(inner, onAction) {
-    const wrap = h(`<div class="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`);
-    const close = () => wrap.remove();
+    const opener = document.activeElement;
+    const wrap = h(`<div class="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">${inner}</div></div>`);
+    const t = wrap.querySelector("h2");
+    if (t) t.id = "sheet-title";
+    const close = () => {
+      wrap.remove();
+      if (opener && opener.isConnected && opener.focus) opener.focus();
+    };
+    wrap.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const f = [...wrap.querySelectorAll("button, input, [href]")].filter((x) => !x.disabled);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     wrap.addEventListener("click", (e) => {
       if (e.target === wrap) close();
     });
@@ -907,10 +923,12 @@
     const doneN = Object.keys(S.done).length;
     const w = sheet(
       `<h2>Ajustes</h2>
+       <div class="toggles">
        ${T("sound", "Sons de acerto e erro", "Um retorno curto e suave a cada resposta.")}
        ${T("haptics", "Vibração", "No celular, um toque leve a cada resposta.")}
        ${T("calm", "Menos movimento", "Desliga animações e transições.")}
        ${T("big", "Letra maior", "Aumenta o texto de todo o app.")}
+       </div>
        <p class="note">Você fez ${doneN} de ${LESSONS.length} lições e tem ${S.xp} pontos. O progresso fica só neste aparelho e neste navegador.</p>
        <button class="btn btn-ghost" data-s="reset">Apagar meu progresso</button>
        <button class="btn btn-primary" data-s="close">Fechar</button>`,
