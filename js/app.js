@@ -420,6 +420,7 @@
     }
 
     const ctl = EX[it.type](it, stage, kicker, () => (go.disabled = !ctl.ready()), (res) => feedback(res));
+    if (it.type === "match") go.textContent = "Ligue todos os pares";
     go.onclick = () => {
       if (!ctl.ready()) return;
       feedback(ctl.check());
@@ -759,8 +760,8 @@
       paired = 0;
     stage.innerHTML = `${kicker("Associe os pares")}<h2 class="q">${esc(it.q)}</h2>
       <div class="match">
-        <div class="col">${L.map((x, k) => `<button class="tile left" data-k="${k}">${esc(x.t)}</button>`).join("")}</div>
-        <div class="col">${Rr.map((x, k) => `<button class="tile right" data-k="${k}">${esc(x.t)}</button>`).join("")}</div>
+        <div class="col">${L.map((x, k) => `<button class="tile left" aria-pressed="false" data-k="${k}">${esc(x.t)}</button>`).join("")}</div>
+        <div class="col">${Rr.map((x, k) => `<button class="tile right" aria-pressed="false" data-k="${k}">${esc(x.t)}</button>`).join("")}</div>
       </div>`;
     const lb = [...stage.querySelectorAll(".tile.left")];
     const rb = [...stage.querySelectorAll(".tile.right")];
@@ -771,6 +772,7 @@
       if (L[selL].i === Rr[selR].i) {
         [a, b].forEach((x) => {
           x.classList.remove("sel");
+          x.setAttribute("aria-pressed", "false");
           x.classList.add("paired");
           x.disabled = true;
         });
@@ -790,6 +792,7 @@
         misses++;
         [a, b].forEach((x) => {
           x.classList.remove("sel");
+          x.setAttribute("aria-pressed", "false");
           x.classList.add("miss");
           setTimeout(() => x.classList.remove("miss"), 450);
         });
@@ -800,18 +803,20 @@
     lb.forEach(
       (b, k) =>
         (b.onclick = () => {
-          lb.forEach((x) => x.classList.remove("sel"));
+          lb.forEach((x) => (x.classList.remove("sel"), x.setAttribute("aria-pressed", "false")));
           selL = k;
           b.classList.add("sel");
+          b.setAttribute("aria-pressed", "true");
           tryPair();
         })
     );
     rb.forEach(
       (b, k) =>
         (b.onclick = () => {
-          rb.forEach((x) => x.classList.remove("sel"));
+          rb.forEach((x) => (x.classList.remove("sel"), x.setAttribute("aria-pressed", "false")));
           selR = k;
           b.classList.add("sel");
+          b.setAttribute("aria-pressed", "true");
           tryPair();
         })
     );
