@@ -102,6 +102,7 @@ strong { font-weight: 700; }
 }
 .btn:active { transform: scale(0.98); }
 .btn[disabled] { opacity: 0.4; cursor: default; transform: none; }
+.btn svg { width: 22px; height: 22px; flex: none; }
 .btn-primary { background: var(--brand); color: var(--brand-ink); width: 100%; }
 .btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); width: 100%; }
 .btn-soft { background: var(--brand-soft); color: var(--brand); width: 100%; }
