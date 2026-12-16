@@ -778,6 +778,8 @@
         });
         paired++;
         buzz(8);
+        const nextL = lb.find((x) => !x.disabled);
+        if (nextL) nextL.focus({ preventScroll: true });
         if (paired === L.length) {
           setTimeout(
             () =>
