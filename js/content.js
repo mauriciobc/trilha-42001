@@ -319,14 +319,14 @@
                 "Ela serve ao propósito da organização, dá base aos objetivos, assume compromissos e é comunicada."
               ),
               mc(
-                "No exemplo do guia, quem aprova a política de IA?",
+                "Segundo 5.2, quem estabelece a política de IA?",
                 [
-                  "Um comitê de IA com patrocinador executivo",
+                  "A alta direção",
                   "O fornecedor do modelo",
                   "O auditor externo",
                   "Cada desenvolvedor",
                 ],
-                "Um comitê com patrocínio executivo mostra o comprometimento da direção."
+                "A política é da alta direção. Um comitê com patrocínio executivo é um jeito comum de fazer isso."
               ),
               tf(
                 "Nomear um dono para cada sistema de IA é um bom jeito de atender 5.3.",
@@ -454,7 +454,7 @@
             items: [
               card(
                 "Para além da empresa",
-                "**6.1.4** avalia o **impacto do sistema de IA** em pessoas, grupos e na sociedade. O resultado alimenta a avaliação de riscos.\n\n**6.2** pede **objetivos mensuráveis**, com ação, recursos, responsável, prazo e forma de avaliar. **6.3** pede mudanças planejadas."
+                "**6.1.4** avalia o **impacto do sistema de IA** em pessoas, grupos e na sociedade. O resultado alimenta a avaliação de riscos.\n\n**6.2** pede **objetivos mensuráveis** (quando der), com ação, recursos, responsável, prazo e forma de avaliar. **6.3** pede mudanças planejadas."
               ),
               mc(
                 "A avaliação de impacto olha principalmente para…",
@@ -465,6 +465,11 @@
                 "O resultado da avaliação de impacto alimenta a avaliação de riscos.",
                 true,
                 "6.1.4 entrega insumos para 6.1.2."
+              ),
+              tf(
+                "A avaliação de impacto considera também o mau uso previsível do sistema.",
+                true,
+                "Além do uso previsto, ela olha para o mau uso que dá para prever, o contexto técnico e social e as jurisdições aplicáveis."
               ),
               mc(
                 "Qual destes está no formato que 6.2 pede?",
@@ -590,12 +595,12 @@
             items: [
               card(
                 "Está funcionando? Como sabemos?",
-                "**9.1** define o que medir, como, quando e quem analisa.\n**9.2** mantém um programa de **auditoria interna** com auditores imparciais e resultados levados à direção.\n**9.3** a direção faz a **análise crítica** periódica e decide melhorias."
+                "**9.1** define o que medir, como, quando medir e quando analisar.\n**9.2** mantém um programa de **auditoria interna** com auditores imparciais e resultados levados aos gestores pertinentes.\n**9.3** a direção faz a **análise crítica** periódica e decide melhorias."
               ),
               match(
                 "Ligue cada subcláusula ao que ela pede.",
                 [
-                  ["9.1", "O que medir, como, quando e quem analisa"],
+                  ["9.1", "O que medir, como, quando medir e quando analisar"],
                   ["9.2", "Programa de auditorias com critérios e escopo"],
                   ["9.3", "A direção revisa o sistema e decide melhorias"],
                 ],
@@ -607,9 +612,9 @@
                 "Imparcialidade é o requisito. Podem ser da casa, desde que não auditem o próprio trabalho."
               ),
               tf(
-                "Os resultados da auditoria interna precisam chegar à direção.",
+                "Os resultados da auditoria interna precisam ser reportados aos gestores pertinentes.",
                 true,
-                "9.2 pede que os resultados sejam reportados à direção."
+                "9.2 pede que os resultados cheguem aos gestores das áreas envolvidas."
               ),
               mc(
                 "Qual é um bom exemplo de 9.1?",
@@ -710,7 +715,7 @@
             items: [
               card(
                 "Política, pessoas, recursos, impacto",
-                "**A.2 Políticas** (3): política, alinhamento com outras políticas, revisão.\n**A.3 Organização interna** (2): papéis e canal para relatar preocupações.\n**A.4 Recursos** (5): dados, ferramentas, computação, pessoas.\n**A.5 Avaliação de impactos** (4): em indivíduos, grupos e sociedade."
+                "**A.2 Políticas** (3): política, alinhamento com outras políticas, revisão.\n**A.3 Organização interna** (2): papéis e canal para relatar preocupações.\n**A.4 Recursos** (5): documentar os recursos, e em separado dados, ferramentas, computação e pessoas.\n**A.5 Avaliação de impactos** (4): ter o processo, documentar os resultados e avaliar o impacto em pessoas e na sociedade."
               ),
               match(
                 "Ligue cada objetivo à pergunta que ele faz.",
@@ -746,7 +751,7 @@
             items: [
               card(
                 "Ciclo de vida, dados, transparência, uso, terceiros",
-                "**A.6 Ciclo de vida** (9): do requisito à operação, com documentação técnica e logs.\n**A.7 Dados** (5): aquisição, qualidade, proveniência, preparação.\n**A.8 Informação** (4): documentação, relato, incidentes.\n**A.9 Uso** (3): uso pretendido.\n**A.10 Terceiros e clientes** (3)."
+                "**A.6 Ciclo de vida** (9): do requisito à operação, com documentação técnica e logs.\n**A.7 Dados** (5): gestão de dados, aquisição, qualidade, proveniência, preparação.\n**A.8 Informação** (4): informação para usuários, canal para relatar impactos adversos, aviso de incidentes, obrigações de informar.\n**A.9 Uso** (3): processos e objetivos de uso responsável, uso conforme o previsto.\n**A.10 Terceiros e clientes** (3): dividir responsabilidades, fornecedores, clientes."
               ),
               match(
                 "Ligue cada objetivo ao seu tema.",
@@ -762,6 +767,11 @@
                 "O registro de eventos (logs) fica em qual objetivo?",
                 ["A.6 Ciclo de vida", "A.4 Recursos", "A.7 Dados", "A.8 Informação"],
                 "Logs são um dos controles de ciclo de vida, ao lado de documentação técnica e monitoramento."
+              ),
+              tf(
+                "O registro de eventos pode ficar desligado enquanto o sistema está em uso.",
+                false,
+                "A organização decide em que fases registrar, mas no mínimo enquanto o sistema está em uso."
               ),
               mc(
                 "Como o A.6 se divide?",
@@ -834,7 +844,7 @@
               tf(
                 "O Anexo B usa linguagem de recomendação, e a organização pode adaptar.",
                 true,
-                "O Anexo A exige; o B recomenda como fazer."
+                "O B orienta como fazer. A organização pode estender, mudar ou criar sua própria forma de implementar."
               ),
               mc(
                 "Quando vale consultar o Anexo B?",
@@ -855,6 +865,16 @@
                 "A 42001 só faz sentido para empresas de tecnologia.",
                 false,
                 "O Anexo D reforça: vale para qualquer setor."
+              ),
+              mc(
+                "Qual destes setores o Anexo D cita como exemplo?",
+                ["Saúde", "Turismo", "Varejo de moda", "Entretenimento"],
+                "Os exemplos são saúde, defesa, transporte, finanças, emprego e energia."
+              ),
+              tf(
+                "A Declaração de Aplicabilidade precisa justificar cada orientação do Anexo B.",
+                false,
+                "Ela justifica os controles. As orientações do Anexo B não precisam ser justificadas nela."
               ),
             ],
           },
